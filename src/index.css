@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F4F6F9;
+    color: #0B1528;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes radarRipple {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes rotorSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes packetFlow {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes weatherDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -10px, 0);
+  }
+}
+
+@keyframes rainFall {
+  0% {
+    transform: translate3d(6px, -16px, 0);
+  }
+  100% {
+    transform: translate3d(-12px, 32px, 0);
+  }
+}
+
+@keyframes windGust {
+  to {
+    stroke-dashoffset: -72;
+  }
+}
+
+.animate-dash-flow {
+  animation: dashFlow 1s linear infinite;
+}
+
+.animate-radar-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarRipple 2.4s ease-out infinite;
+}
+
+.animate-rotor-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rotorSpin 0.25s linear infinite;
+}
+
+.animate-fade-slide-in {
+  animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-packet-flow {
+  animation: packetFlow 1.5s linear infinite;
+}
+
+.animate-weather-drift {
+  animation: weatherDrift 6s ease-in-out infinite;
+}
+
+.animate-rain-fall {
+  animation: rainFall 0.9s linear infinite;
+}
+
+.animate-wind-gust {
+  animation: windGust 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-dash-flow,
+  .animate-radar-ripple,
+  .animate-rotor-spin,
+  .animate-fade-slide-in,
+  .animate-packet-flow,
+  .animate-weather-drift,
+  .animate-rain-fall,
+  .animate-wind-gust {
+    animation: none;
+  }
+}
