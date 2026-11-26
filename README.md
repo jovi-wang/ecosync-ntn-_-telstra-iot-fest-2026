@@ -4,6 +4,20 @@ EcoSync-NTN is an interactive prototype for resilient emergency connectivity and
 
 > **Prototype scope:** This is a front-end simulation, not a production integration. Telstra, CAMARA, satellite, edge-compute, and Quality on Demand (QoD) activity shown in the console is represented by deterministic state changes and mock API-log entries. The app does not make live API calls, run an AI model, or dispatch aircraft or emergency services.
 
+## Project imagery
+
+A selection of the locally stored imagery used across the demo, scenario proof panels, solution view, and pitch deck:
+
+![EcoSync-NTN emergency connectivity dashboard](src/assets/images/dashboard.png)
+
+| Bushfire and drone connectivity | Flood catchment scenario |
+|:--:|:--:|
+| ![Drone monitoring a bushfire-prone landscape](src/assets/images/hero_bushfire_satellite_drone_1794792737751.jpg) | ![Aerial view of a flooded regional catchment](src/assets/images/flash_flood_catchment_1794792739404.jpg) |
+
+| Edge-computing infrastructure | Emergency communications pitch |
+|:--:|:--:|
+| ![Connected edge computing servers](src/assets/images/edge_ai_mec_hub_1795051049289.jpg) | ![Drone, tower, and satellite emergency communications scene](src/assets/images/pitch_mesh_hero_1795079720226.jpg) |
+
 ## What the app demonstrates
 
 The navigation has three views:
