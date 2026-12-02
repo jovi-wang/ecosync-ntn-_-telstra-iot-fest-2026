@@ -4,6 +4,20 @@ EcoSync-NTN is an interactive prototype for resilient emergency connectivity and
 
 > **Prototype scope:** This is a front-end simulation, not a production integration. Telstra, CAMARA, satellite, edge-compute, and Quality on Demand (QoD) activity shown in the console is represented by deterministic state changes and mock API-log entries. The app does not make live API calls, run an AI model, or dispatch aircraft or emergency services.
 
+## Background context
+
+![When the signal goes silent: severe weather, incomplete evidence, critical decisions](SES-dashboard.png)
+
+Imagine you are an emergency officer at an SES, CFA, or Telstra network operations centre. Your team has deployed IoT sensors across Regional Victoria, and severe weather (flood or bushfire) is underway. You are watching the monitoring dashboard when smoke readings spike, then the IoT gateway goes silent. Do you send a crew, wait for better evidence, or wait for the gateway to come back online?
+
+A silent gateway could mean a network outage or a sensor failure, and mobile towers or fibre may be disrupted in severe weather. Sending a crew into those conditions is also a risk, so the decision is time-critical and must be made on the evidence available before the situation worsens.
+
+EcoSync-NTN, Resilient Emergency Connectivity & Verification, provides timely evidence from multiple sources so officers can decide whether an alarm is a false alarm or whether to dispatch a crew. It uses a three-tier escalation:
+
+1. **Cellular telemetry:** ordinary telemetry is the first check. If it drops, the network API is queried for connectivity status.
+2. **Satellite fallback:** if the cellular link cannot be recovered, the signal is recovered over satellite / Non-Terrestrial Network (NTN).
+3. **Drone verification:** if the link is still unstable or blocked and evidence is needed, a drone flies into the field to inspect the site and sends live imagery to a nearby edge node for assessment.
+
 ## Project imagery
 
 A selection of the locally stored imagery used across the demo, scenario proof panels, solution view, and pitch deck:
@@ -114,6 +128,7 @@ src/
 - [`BUSINESS_CASE.md`](BUSINESS_CASE.md) — stakeholders, modeled outcomes, cost-benefit assumptions, and rollout roadmap.
 - [`JUDGING_CRITERIA_ALIGNMENT.md`](JUDGING_CRITERIA_ALIGNMENT.md) — rubric evidence, submission-field notes, and finale reminders.
 - [`PER-SLIDE-SCRIPT.md`](PER-SLIDE-SCRIPT.md) — complete eight-slide presenter script.
+- [`JUDGE_QA.md`](JUDGE_QA.md) — judge questions with prepared answers across network, AI/safety, and business-case topics.
 - [`WORKFLOW_LOGIC_REVIEW.md`](WORKFLOW_LOGIC_REVIEW.md) — code-aligned explanation of the simulated engine flow and its boundaries.
 
 The proposal, business case, and judging summary have been consolidated here at overview level; the linked files remain as detailed submission references. The slide script and workflow review are kept separate because they serve different purposes.
